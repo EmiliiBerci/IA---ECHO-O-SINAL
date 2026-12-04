@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apresentação do projeto ECHO — O Sinal, sobre inteligência artificial na escola.">
+  <title>Apresentação — ECHO: O Sinal</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080a0f;--panel:#111722;--line:#293241;--text:#edf2f8;--muted:#a1adbc;--red:#ff5364;--cyan:#67d8ee;--gold:#f3cc72;--green:#75d6ac}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 78% 8%,#32121d 0,transparent 34%),linear-gradient(140deg,#080a0f,#0e131c);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+    button,a{font:inherit}
+    .skip{position:absolute;left:-9999px}.skip:focus{left:14px;top:12px;z-index:5;background:#fff;color:#000;padding:10px}
+    .shell{width:min(1050px,94%);margin:24px auto}
+    .deck-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:13px;color:#9eabba;font:10px ui-monospace,Consolas,monospace;letter-spacing:.13em}
+    .deck-top strong{color:var(--cyan);font-weight:600}
+    .stage{position:relative;min-height:min(690px,76vh);overflow:hidden;border:1px solid #34404e;border-radius:18px;background:linear-gradient(135deg,#121923f5,#0c1119f7);box-shadow:0 24px 80px #0008}
+    .stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#77879a0d 1px,transparent 1px),linear-gradient(90deg,#77879a0d 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 88%);pointer-events:none}
+    .slide{position:absolute;inset:0;display:none;padding:clamp(25px,6vw,70px);overflow:auto}
+    .slide.active{display:flex;flex-direction:column;justify-content:center;animation:arrive .4s ease both}
+    .kicker{color:var(--cyan);font:10px ui-monospace,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase}
+    h1,h2,h3,p{position:relative;z-index:1}
+    h1{max-width:650px;margin:15px 0 16px;font-size:clamp(40px,8vw,82px);line-height:.98;letter-spacing:-.055em}
+    h2{margin:12px 0 18px;font-size:clamp(30px,5.3vw,52px);line-height:1.05;letter-spacing:-.035em}
+    h3{margin:0 0 8px;font-size:16px}
+    p{max-width:720px;color:#c5cfda;font-size:clamp(15px,2vw,19px);line-height:1.65}
+    .sub{color:#aab7c7;max-width:560px}
+    .author{margin-top:28px;color:#7e8b9b;font-size:12px}
+    .echo-orbit{position:absolute;right:7%;top:15%;width:min(33vw,260px);aspect-ratio:1;border:1px solid #ff536455;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 60px #ff53641c}
+    .echo-orbit:before,.echo-orbit:after{content:"";position:absolute;border:1px solid #67d8ee44;border-radius:50%;inset:12%}
+    .echo-orbit:after{inset:25%;border-color:#f3cc7255}
+    .echo-core{width:28%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffc2c8,#ff5364 45%,#751727);box-shadow:0 0 34px #ff536455;animation:pulse 3s ease-in-out infinite}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+    .card{padding:17px;border:1px solid #2c3745;border-radius:10px;background:#141b26dd}
+    .card .icon{display:block;font-size:23px;margin-bottom:12px}
+    .card p{margin:0;font-size:13px;line-height:1.55}
+    .flow{display:flex;align-items:stretch;gap:9px;margin:26px 0;flex-wrap:wrap}
+    .flow-node{flex:1 1 135px;min-height:80px;display:grid;place-items:center;text-align:center;padding:12px;border:1px solid #384554;border-radius:9px;background:#141c27;color:#d8e2ed;font-size:12px;line-height:1.5}
+    .flow-arrow{align-self:center;color:var(--red);font-size:21px}
+    .code-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+    .code-item{padding:12px 14px;border-left:2px solid var(--cyan);background:#151c26;font-size:13px;color:#dae4ee}
+    .code-item b{display:block;color:#fff;margin-bottom:4px}
+    .challenge{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}
+    .challenge article{padding:18px;border:1px solid #313c4b;border-radius:10px;background:#151b25}
+    .challenge article strong{display:block;color:var(--gold);font-size:12px;letter-spacing:.1em;margin-bottom:9px}
+    .challenge article p{font-size:14px;margin:0}
+    .poll{margin-top:18px;display:grid;gap:9px;max-width:760px}
+    .vote{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;text-align:left;border:1px solid #394554;border-radius:9px;background:#151c27;color:#e3ebf4;cursor:pointer;transition:.18s}
+    .vote:hover{border-color:var(--cyan);transform:translateX(3px)}
+    .vote b{color:var(--gold);font:700 12px ui-monospace,Consolas,monospace}
+    .poll-help{font-size:12px;color:#8f9daf;margin:8px 0 0}
+    .final-question{margin-top:21px;padding:17px 19px;border-left:3px solid var(--red);background:#17151b;color:#f4dbe0;font-size:clamp(17px,2.7vw,23px);line-height:1.5}
+    .source{margin-top:22px;font-size:12px;color:#8f9cac}
+    .source a{color:var(--cyan)}
+    .controls{display:flex;align-items:center;gap:10px;margin-top:15px}
+    .slide-button{border:1px solid #374353;border-radius:8px;padding:11px 15px;background:#131a24;color:#eaf1f7;cursor:pointer}
+    .slide-button:hover{border-color:var(--cyan)}
+    .slide-button:disabled{opacity:.42;cursor:not-allowed}
+    .counter{margin-left:auto;color:#9aa7b6;font:11px ui-monospace,Consolas,monospace}
+    .bar{height:3px;background:#27313d;border-radius:99px;overflow:hidden;margin-top:12px}
+    .bar span{display:block;width:14.28%;height:100%;background:linear-gradient(90deg,var(--red),var(--cyan));transition:width .25s}
+    .return-link{position:absolute;top:17px;right:20px;color:#a9b6c5;text-decoration:none;font-size:11px;z-index:2}
+    .return-link:hover{color:#fff}
+    .notes{font-size:12px;color:#8492a3;margin-top:14px}
+    @keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes pulse{0%,100%{transform:scale(.96);opacity:.8}50%{transform:scale(1.05);opacity:1}}
+    @media(max-width:700px){.shell{margin:12px auto}.stage{min-height:75vh}.slide{padding:27px 22px}.echo-orbit{width:150px;right:6%;top:12%;opacity:.45}.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:35px 1fr;gap:10px}.card .icon{margin:0}.challenge,.code-list{grid-template-columns:1fr}.flow-arrow{display:none}.flow-node{flex-basis:100%;min-height:54px}.deck-top{font-size:8px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    @media print{body{background:#fff;color:#111}.shell{width:100%;margin:0}.stage{min-height:auto;border:0;box-shadow:none;background:#fff}.slide{position:relative;display:flex!important;min-height:95vh;page-break-after:always;color:#111;background:#fff}.slide p,.sub,.notes,.source{color:#333}.slide-button,.bar,.deck-top{display:none}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#stage">Pular para a apresentação</a>
+  <main class="shell">
+    <div class="deck-top"><span><strong>ECHO</strong> / PROJETO DE TÉCNICAS COMPUTACIONAIS</span><span>APRESENTAÇÃO • 7 TELAS</span></div>
+    <div class="stage" id="stage" aria-live="polite">
+      <a class="return-link" href="index.html">↗ Abrir o jogo</a>
+
+      <section class="slide active" aria-label="Slide 1 de 7">
+        <div class="echo-orbit" aria-hidden="true"><div class="echo-core"></div></div>
+        <span class="kicker">Uma história interativa sobre IA na escola</span>
+        <h1>ECHO<br><span style="color:var(--red)">— O Sinal</span></h1>
+        <p class="sub">Uma investigação com escolhas para refletir sobre confiança, verificação de informações e uso responsável da inteligência artificial.</p>
+        <p class="author">Estudante: ____________________ &nbsp; • &nbsp; Técnicas Computacionais</p>
+      </section>
+
+      <section class="slide" aria-label="Slide 2 de 7">
+        <span class="kicker">01 / Tema e objetivo</span>
+        <h2>Uma resposta segura é sempre uma resposta certa?</h2>
+        <p>O projeto apresenta um assistente fictício criado para apoiar pesquisas escolares. A turma acompanha a investigação e decide o que fazer quando surgem respostas sem fontes claras e dúvidas sobre privacidade.</p>
+        <div class="cards">
+          <article class="card"><span class="icon" aria-hidden="true">⌕</span><div><h3>Investigar</h3><p>Procurar pistas antes de acreditar em uma resposta.</p></div></article>
+          <article class="card"><span class="icon" aria-hidden="true">◉</span><div><h3>Escolher</h3><p>Comparar caminhos e perceber que cada decisão tem consequências.</p></div></article>
+          <article class="card"><span class="icon" aria-hidden="true">✓</span><div><h3>Refletir</h3><p>Imaginar regras para usar IA com cuidado na escola.</p></div></article>
+        </div>
+      </section>
+
+      <section class="slide" aria-label="Slide 3 de 7">
+        <span class="kicker">02 / Como a história funciona</span>
+        <h2>O caminho da investigação</h2>
+        <p>As escolhas do jogador mudam os níveis de confiança e suspeita, registram evidências e levam a finais diferentes.</p>
+        <div class="flow" aria-label="Fluxograma do jogo">
+          <div class="flow-node">Mensagem misteriosa</div><span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-node">Escolher e procurar pistas</div><span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-node">Conferir respostas e regras</div><span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-node">Decidir como testar a IA</div><span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-node">Final + reflexão</div>
+        </div>
+        <p class="notes">A interação principal é uma demonstração do aplicativo: cada participante escolhe uma ação e acompanha a mudança na história.</p>
+      </section>
+
+      <section class="slide" aria-label="Slide 4 de 7">
+        <span class="kicker">03 / Técnicas usadas</span>
+        <h2>Como foi construído</h2>
+        <p>O projeto usa os conceitos da unidade para transformar escolhas em uma experiência navegável.</p>
+        <div class="code-list">
+          <div class="code-item"><b>HTML + CSS</b>Estrutura, cores, ícones e animações leves.</div>
+          <div class="code-item"><b>JavaScript em módulos</b>Dados da narrativa exportados e importados entre arquivos.</div>
+          <div class="code-item"><b>Condicionais e arrays</b>Atualizam pistas, confiança, suspeita e finais.</div>
+          <div class="code-item"><b>Math.random, for...of e replace</b>Geram um código de caso, mostram pistas e completam textos.</div>
+        </div>
+      </section>
+
+      <section class="slide" aria-label="Slide 5 de 7">
+        <span class="kicker">04 / Desafios e aprendizados</span>
+        <h2>O que foi preciso organizar</h2>
+        <div class="challenge">
+          <article><strong>DESAFIO</strong><p>Manter a história, as escolhas, as pistas e os indicadores coerentes ao longo de oito etapas.</p></article>
+          <article><strong>CAMINHO</strong><p>Separar os dados da narrativa da lógica do jogo e atualizar a tela a cada escolha.</p></article>
+          <article><strong>APRENDIZADO</strong><p>Funções, módulos e condicionais ajudam a dividir um projeto em partes que conversam.</p></article>
+          <article><strong>REFLEXÃO</strong><p>Uma IA pode apoiar uma tarefa, mas suas respostas precisam de fontes, revisão e regras de privacidade.</p></article>
+        </div>
+      </section>
+
+      <section class="slide" aria-label="Slide 6 de 7">
+        <span class="kicker">05 / Interação com a turma</span>
+        <h2>Você faria o quê?</h2>
+        <p>ECHO quer voltar a apoiar pesquisas escolares. Conte os votos da turma clicando na opção escolhida e conversem sobre os motivos.</p>
+        <div class="poll" role="group" aria-label="Votação da turma">
+          <button class="vote" data-vote="audit"><span>A — Testar com supervisão, fontes e proteção de dados</span><b id="votes-audit">0 votos</b></button>
+          <button class="vote" data-vote="pause"><span>B — Manter pausado até corrigir os problemas</span><b id="votes-pause">0 votos</b></button>
+          <button class="vote" data-vote="launch"><span>C — Liberar logo para toda a escola</span><b id="votes-launch">0 votos</b></button>
+        </div>
+        <p class="poll-help">A votação fica somente nesta tela. Depois, peça a alguém que explique a escolha.</p>
+      </section>
+
+      <section class="slide" aria-label="Slide 7 de 7">
+        <span class="kicker">06 / Impacto e conclusão</span>
+        <h2>Tecnologia também precisa de cuidado.</h2>
+        <p>Uma ferramenta de IA pode ajudar a levantar ideias e organizar uma pesquisa. Para que seja útil na escola, é importante conferir informações, proteger dados pessoais, explicar os limites da ferramenta e manter pessoas responsáveis pelas decisões.</p>
+        <div class="final-question">Que regra você criaria antes de usar inteligência artificial em uma atividade escolar?</div>
+        <p class="source">Referência: <a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" target="_blank" rel="noreferrer">UNESCO — Guidance for generative AI in education and research</a>. A história de ECHO é ficção.</p>
+      </section>
+    </div>
+
+    <div class="bar" aria-hidden="true"><span id="deckProgress"></span></div>
+    <nav class="controls" aria-label="Controles da apresentação">
+      <button class="slide-button" id="previous" type="button">← Voltar</button>
+      <button class="slide-button" id="next" type="button">Avançar →</button>
+      <span class="counter" id="counter" aria-live="polite">01 / 07</span>
+    </nav>
+    <p class="notes">Use ← e → no teclado para mudar de tela. Pressione Ctrl+P para imprimir como slides.</p>
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const counter = document.getElementById("counter");
+    const progress = document.getElementById("deckProgress");
+    const previous = document.getElementById("previous");
+    const next = document.getElementById("next");
+    const votes = { audit: 0, pause: 0, launch: 0 };
+    let current = 0;
+
+    function showSlide(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      for (const [position, slide] of slides.entries()) {
+        slide.classList.toggle("active", position === current);
+        slide.setAttribute("aria-hidden", position === current ? "false" : "true");
+      }
+      counter.textContent = String(current + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+      progress.style.width = (((current + 1) / slides.length) * 100) + "%";
+      previous.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+    }
+
+    previous.addEventListener("click", function () { showSlide(current - 1); });
+    next.addEventListener("click", function () { showSlide(current + 1); });
+    window.addEventListener("keydown", function (event) {
+      if (event.target && event.target.closest && event.target.closest("button, a")) return;
+      if (event.key === "ArrowRight" || event.key === " ") {
+        event.preventDefault();
+        showSlide(current + 1);
+      }
+      if (event.key === "ArrowLeft") showSlide(current - 1);
+    });
+
+    document.querySelectorAll("[data-vote]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const choice = button.dataset.vote;
+        votes[choice] += 1;
+        document.getElementById("votes-" + choice).textContent = votes[choice] + (votes[choice] === 1 ? " voto" : " votos");
+      });
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>

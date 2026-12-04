@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ECHO — O Sinal: uma história interativa sobre inteligência artificial na escola, escolhas e responsabilidade.">
+  <title>ECHO — O Sinal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grid-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="ECHO — início">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <span><strong>ECHO</strong><small>DIVISÃO DE INVESTIGAÇÃO DIGITAL</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="deck-link" href="apresentacao.html"><span aria-hidden="true">▣</span> Apresentação</a>
+      <div class="clock" aria-label="Prazo fictício da investigação">
+        <span>PRAZO DA HISTÓRIA</span>
+        <strong id="time">72:00:00</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="console" aria-label="Painel da investigação">
+      <div class="case-title"><span id="caseCode">CASO #----</span><span class="status"><i></i> ABERTO</span></div>
+
+      <div class="agent">
+        <div class="agent-icon" aria-hidden="true">⌕</div>
+        <div><strong>INVESTIGADOR(A)</strong><small>UNIDADE DE ANÁLISE</small></div>
+      </div>
+
+      <section class="stat">
+        <div class="stat-label"><span>SUSPEITA</span><b id="suspicion">20%</b></div>
+        <div class="meter"><span id="suspicionBar" role="progressbar" aria-label="Nível de suspeita" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"></span></div>
+      </section>
+      <section class="stat">
+        <div class="stat-label"><span>CONFIANÇA</span><b id="confidence">50%</b></div>
+        <div class="meter meter-cyan"><span id="confidenceBar" role="progressbar" aria-label="Nível de confiança" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></span></div>
+      </section>
+
+      <section class="evidence">
+        <h2><span aria-hidden="true">⌑</span> EVIDÊNCIAS</h2>
+        <div id="evidenceList" aria-live="polite"><p class="empty">Ainda não há pistas.</p></div>
+      </section>
+
+      <div class="fiction-note"><span aria-hidden="true">ⓘ</span> Esta história é ficção. Na vida real, resultados de IA precisam ser conferidos.</div>
+    </aside>
+
+    <section class="investigation" aria-label="História interativa">
+      <div class="location"><span class="live-dot"></span><span>CENTRAL DE INVESTIGAÇÃO</span><span class="location-code">SINAL ATIVO</span></div>
+
+      <div class="case-heading">
+        <div><p class="eyebrow" id="sceneLabel">OCORRÊNCIA 01</p><h1 id="title">O sinal</h1></div>
+        <div class="case-number" aria-hidden="true"><span id="sceneNumber">01</span><small>/ 08</small></div>
+      </div>
+
+      <article class="story" id="story" aria-live="polite" aria-atomic="true"></article>
+      <div class="terminal" id="terminal" hidden></div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+      <div class="choices" id="choices" aria-label="Escolha o próximo passo"></div>
+
+      <footer class="progress-footer">
+        <div class="progress-track" role="progressbar" aria-label="Progresso da investigação" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1">
+          <span id="progress"></span>
+        </div>
+        <span id="chapter">INVESTIGAÇÃO 01 / 08</span>
+      </footer>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span>PROJETO DE TÉCNICAS COMPUTACIONAIS</span>
+    <span>ESCOLHAS • EVIDÊNCIAS • REFLEXÃO</span>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
